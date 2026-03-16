@@ -5,7 +5,9 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\KhachHangController;
-
+use App\Http\Controllers\YeuThichController;
+    use App\Http\Controllers\NgayLichTrinhController;
+    use App\Http\Controllers\KeHoachDuLichController;
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
@@ -37,4 +39,14 @@ Route::post('/khach-hang/login', [KhachHangController::class, 'login']);
     Route::put('/khach-hang/change-password', [KhachHangController::class, 'changePassword']);
     Route::put('/khach-hang/{maKhachHang}/profile', [KhachHangController::class, 'updateProfile']);
     Route::put('/khach-hang/{maKhachHang}/change-password', [KhachHangController::class,'changePassword']);
+   
+
+    Route::post('/yeu-thich', [YeuThichController::class, 'store']);
+    Route::get('/yeu-thich/{id}', [YeuThichController::class, 'show']);
+    Route::put('/yeu-thich/{id}', [YeuThichController::class, 'update']);
+    Route::delete('/yeu-thich/{id}', [YeuThichController::class, 'destroy']);
+
+Route::apiResource('ngay-lich-trinh', NgayLichTrinhController::class);
+
+Route::apiResource('ke-hoach-du-lich', KeHoachDuLichController::class);
 // });
